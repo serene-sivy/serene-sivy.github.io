@@ -3,15 +3,410 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
-  <style>
-    html,
-    body {
-      margin: 0;
-      min-height: 100%;
-      background: #fff;
-    }
-  </style>
+  <title>Jisong Cai</title>
+  <meta name="description" content="Jisong Cai is a Ph.D. student at Shanghai Jiao Tong University working on world-action models, latent actions, and robot learning systems.">
+  <meta name="author" content="Jisong Cai">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jisong Cai">
+  <meta property="og:description" content="Ph.D. student at Shanghai Jiao Tong University. Foundation models for physical intelligence.">
+  <meta property="og:url" content="https://serene-sivy.github.io/">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://serene-sivy.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314161a'/%3E%3Cpath d='M19 8v11.5a4.5 4.5 0 0 1-9 0' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body></body>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">Jisong Cai</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <a href="#talks">Talks</a>
+        <a href="#experience">Experience</a>
+        <a href="#honors">Honors</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Intro -->
+    <section class="wrap intro" aria-label="About">
+      <div class="intro-main">
+        <p class="eyebrow">Ph.D. student · Shanghai Jiao Tong University</p>
+        <h1>Jisong Cai</h1>
+        <p class="lede">Foundation models for <em>physical intelligence</em>.</p>
+        <p class="bio">
+          I'm a Ph.D. student at Shanghai Jiao Tong University, advised by
+          <a href="https://yaomarkmu.github.io/">Prof. Yao Mu</a> and
+          <a href="https://wnzhang.net/">Prof. Weinan Zhang</a>. Previously I interned at
+          <a href="https://opendrivelab.com/">OpenDriveLab</a> with
+          <a href="https://lihongyang.info/">Prof. Hongyang Li</a> and at
+          <a href="https://www.horizon.auto/technology">Horizon Robotics</a>, and received my
+          B.Eng. from Wuhan University.
+        </p>
+        <ul class="links">
+          <li><a href="mailto:serene.js.cai@gmail.com">Email</a></li>
+          <li><a href="https://scholar.google.com/citations?user=dTrpq94AAAAJ">Google Scholar</a></li>
+          <li><a href="https://github.com/serene-sivy">GitHub</a></li>
+          <li><a href="https://x.com/Jisong_serene">X</a></li>
+        </ul>
+      </div>
+
+      <figure class="portrait">
+        <img src="assets/portrait.jpg" width="720" height="720" alt="Illustrated portrait of Jisong Cai">
+      </figure>
+
+      <aside class="focus" aria-label="Research interests">
+        <h2>Research interests</h2>
+        <ol>
+          <li>
+            <strong>World-action models</strong>
+            <span>Predicting physical dynamics and actions together.</span>
+          </li>
+          <li>
+            <strong>Latent action learning</strong>
+            <span>Pretraining on video without action labels.</span>
+          </li>
+          <li>
+            <strong>Robot learning systems</strong>
+            <span>Real-robot deployment and learned simulators.</span>
+          </li>
+        </ol>
+      </aside>
+    </section>
+
+    <!-- News -->
+    <section class="wrap block" id="news">
+      <header class="block-head">
+        <span class="block-num">01</span>
+        <h2>News</h2>
+      </header>
+      <ul class="list news">
+        <li>
+          <time>Dec 2026</time>
+          <p><a href="https://arxiv.org/abs/2612.14443">DSAL</a> and <a href="https://arxiv.org/abs/2612.09630">PAI-Router</a> are on arXiv.</p>
+        </li>
+        <li>
+          <time>Sep 2026</time>
+          <p>Released <a href="https://internrobotics.github.io/internw0/">InternW0</a> and <a href="https://d-robotics-ai-lab.github.io/large-model-team/blog/uranus/">Uranus</a>.</p>
+        </li>
+        <li>
+          <time>2026</time>
+          <p><a href="https://xpolicylab.github.io/">XPolicyLab</a> won Best Tool Paper at an IROS 2026 workshop.</p>
+        </li>
+        <li>
+          <time>Jun 2026</time>
+          <p>Released <a href="aha-wam/">AHA-WAM</a> with code and checkpoints.</p>
+        </li>
+        <li>
+          <time>Oct 2025</time>
+          <p><a href="https://agibot-world.com/">AgiBot World</a> was a Best Paper Award Finalist at IROS 2025.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Publications -->
+    <section class="wrap block" id="publications">
+      <header class="block-head">
+        <span class="block-num">02</span>
+        <h2>Publications</h2>
+        <div class="switch" role="group" aria-label="Filter publications" hidden>
+          <button type="button" data-filter="selected" aria-pressed="true">Selected</button>
+          <button type="button" data-filter="all" aria-pressed="false">All</button>
+        </div>
+      </header>
+
+      <ol class="list pubs" data-filter="selected">
+        <li class="pub">
+          <a class="thumb" href="https://arxiv.org/abs/2612.14443" tabindex="-1" aria-hidden="true">
+            <img src="assets/pubs/dsal.webp" width="800" height="336" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3><a href="https://arxiv.org/abs/2612.14443">Dynamics-Supervised Continuous Action Learning</a></h3>
+            <p class="authors">Qishen Wang, <b>Jisong Cai</b>, Yitian Liu, Zanxin Chen, Hengtao Li, Pengxiang Ding, Dahua Lin, Weinan Zhang, Feng Zhao, Yao Mu</p>
+            <p class="pub-meta">
+              <span class="venue">arXiv 2026</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2612.14443">Paper</a></span>
+            </p>
+          </div>
+        </li>
+
+        <li class="pub">
+          <a class="thumb" href="https://arxiv.org/abs/2612.09630" tabindex="-1" aria-hidden="true">
+            <img src="assets/pubs/pairouter.webp" width="800" height="287" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3><a href="https://arxiv.org/abs/2612.09630">PAI-Router: A MaaS Platform for Universal Physical AI</a></h3>
+            <p class="authors">Hanye Zhao, Feng Jiang, Yang Tang, <i>et al.</i>, <b>Jisong Cai</b>, <i>et al.</i>, Weinan Zhang</p>
+            <p class="pub-meta">
+              <span class="venue">Tech report 2026</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2612.09630">Paper</a></span>
+            </p>
+          </div>
+        </li>
+
+        <li class="pub is-selected" style="--rank: 2">
+          <a class="thumb" href="https://internrobotics.github.io/internw0/" tabindex="-1" aria-hidden="true">
+            <img src="assets/pubs/internw0.webp" width="800" height="475" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3><a href="https://arxiv.org/abs/2609.27656">InternW0: A Foundational Physical World Model for Efficient Real-World Interactions</a></h3>
+            <p class="authors"><b>Jisong Cai</b>, Yao Mu, Ganlin Yang, Zhe Cao, Zhangzheng Tu, Xing Gao, Kailin Li, Xinyu Zhan, Lixin Yang, <i>et al.</i></p>
+            <p class="pub-meta">
+              <span class="venue">Tech report 2026</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2609.27656">Paper</a><a href="https://internrobotics.github.io/internw0/">Project</a></span>
+            </p>
+          </div>
+        </li>
+
+        <li class="pub">
+          <a class="thumb" href="https://d-robotics-ai-lab.github.io/large-model-team/blog/uranus/" tabindex="-1" aria-hidden="true">
+            <img src="assets/pubs/uranus.webp" width="800" height="429" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3><a href="https://arxiv.org/abs/2609.24815">Uranus: Building the Next-Generation Simulation Infrastructure for Embodied AI</a></h3>
+            <p class="authors">Wenkang Qin, Yukun Zhou, Noah Shen, <b>Jisong Cai</b>, Dongxiao Mao, Baicheng Li, Yue Zhang, Wei Sui</p>
+            <p class="pub-meta">
+              <span class="venue">Tech report 2026</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2609.24815">Paper</a><a href="https://github.com/D-Robotics-AI-Lab/Uranus-OSS">Code</a><a href="https://d-robotics-ai-lab.github.io/large-model-team/blog/uranus/">Project</a></span>
+            </p>
+          </div>
+        </li>
+
+        <li class="pub">
+          <a class="thumb" href="https://xpolicylab.github.io/" tabindex="-1" aria-hidden="true">
+            <img src="assets/pubs/xpolicylab.webp" width="800" height="335" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3><a href="https://arxiv.org/abs/2608.09892">XPolicyLab: A Unified Standard and Open Ecosystem for Robot Policy Evaluation and Deployment</a></h3>
+            <p class="authors">XPolicyLab Community</p>
+            <p class="pub-meta">
+              <span class="venue">IROS 2026 Workshop</span>
+              <span class="award">Best Tool Paper</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2608.09892">Paper</a><a href="https://github.com/XPolicyLab/XPolicyLab">Code</a><a href="https://xpolicylab.github.io/">Project</a></span>
+            </p>
+          </div>
+        </li>
+
+        <li class="pub">
+          <a class="thumb" href="https://arxiv.org/abs/2607.26657" tabindex="-1" aria-hidden="true">
+            <img src="assets/pubs/enfold.webp" width="800" height="366" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3><a href="https://arxiv.org/abs/2607.26657">Enfold: Folding World Model Imagination into Predictive Representations for Ultra-Efficient Embodied Control</a></h3>
+            <p class="authors">Weili Zeng, Yitong Xing, Fulong Liu, Chengqun Yang, Antao Xiang, Feng Tian, Jingnan Gao, <b>Jisong Cai</b>, Xin Wang, Xiaomin Wu, Yao Mu, Xiaokang Yang, Yichao Yan</p>
+            <p class="pub-meta">
+              <span class="venue">arXiv 2026</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2607.26657">Paper</a></span>
+            </p>
+          </div>
+        </li>
+
+        <li class="pub is-selected" style="--rank: 1">
+          <a class="thumb" href="aha-wam/" tabindex="-1" aria-hidden="true">
+            <img src="assets/pubs/aha.webp" width="800" height="485" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3><a href="https://arxiv.org/abs/2606.09811">AHA-WAM: Asynchronous Horizon-Adaptive World-Action Modeling with Observation-Guided Context Routing</a></h3>
+            <p class="authors"><b>Jisong Cai</b>*, Long Ling*, Shiwei Chu, Zhongshan Liu, Jiayue Kang, Zhixuan Liang, Wenjie Xu, Yinan Mao, Weinan Zhang, Xiaokang Yang, Ru Ying, Ran Zheng, Yao Mu</p>
+            <p class="pub-meta">
+              <span class="venue">ICLR 2027</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2606.09811">Paper</a><a href="https://github.com/serene-sivy/AHA-WAM">Code</a><a href="aha-wam/">Project</a></span>
+            </p>
+          </div>
+        </li>
+
+        <li class="pub is-selected" style="--rank: 3">
+          <a class="thumb" href="https://arxiv.org/abs/2505.06111" tabindex="-1" aria-hidden="true">
+            <img src="assets/pubs/univla.webp" width="800" height="238" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3><a href="https://arxiv.org/abs/2505.06111">UniVLA: Learning to Act Anywhere with Task-Centric Latent Actions</a></h3>
+            <p class="authors">Qingwen Bu*, Yanting Yang*, <b>Jisong Cai</b>*, Shenyuan Gao, Guanghui Ren, Maoqing Yao, Ping Luo, Hongyang Li</p>
+            <p class="pub-meta">
+              <span class="venue">RSS 2025</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2505.06111">Paper</a><a href="https://github.com/OpenDriveLab/UniVLA">Code</a></span>
+            </p>
+          </div>
+        </li>
+
+        <li class="pub is-selected" style="--rank: 4">
+          <a class="thumb" href="https://agibot-world.com/" tabindex="-1" aria-hidden="true">
+            <img src="assets/pubs/agibot.webp" width="800" height="345" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3><a href="https://arxiv.org/abs/2503.06669">AgiBot World Colosseo: A Large-Scale Manipulation Platform for Scalable and Intelligent Embodied Systems</a></h3>
+            <p class="authors">AgiBot-World-Contributors, Qingwen Bu, <b>Jisong Cai</b>, Li Chen, Xiuqi Cui, Yan Ding, <i>et al.</i></p>
+            <p class="pub-meta">
+              <span class="venue">IROS 2025</span>
+              <span class="award">Best Paper Award Finalist</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2503.06669">Paper</a><a href="https://github.com/OpenDriveLab/AgiBot-World">Code</a><a href="https://agibot-world.com/">Project</a></span>
+            </p>
+          </div>
+        </li>
+
+        <li class="pub">
+          <a class="thumb" href="https://robodual.github.io" tabindex="-1" aria-hidden="true">
+            <img src="assets/pubs/robodual.webp" width="800" height="405" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3><a href="https://arxiv.org/abs/2410.08001">Towards Synergistic, Generalized, and Efficient Dual-System for Robotic Manipulation</a></h3>
+            <p class="authors">Qingwen Bu, Hongyang Li, Li Chen, <b>Jisong Cai</b>, Jia Zeng, Heming Cui, Maoqing Yao, Yu Qiao</p>
+            <p class="pub-meta">
+              <span class="venue">arXiv 2024</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2410.08001">Paper</a><a href="https://github.com/OpenDriveLab/RoboDual">Code</a><a href="https://robodual.github.io">Project</a></span>
+            </p>
+          </div>
+        </li>
+
+        <li class="pub">
+          <a class="thumb" href="https://openreview.net/pdf?id=CEfr3h68KU" tabindex="-1" aria-hidden="true">
+            <img src="assets/pubs/qcb.webp" width="760" height="590" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3><a href="https://openreview.net/pdf?id=CEfr3h68KU">Purifying Quantization-Conditioned Backdoors via Layer-Wise Activation Correction with Distribution Approximation</a></h3>
+            <p class="authors">Boheng Li, Yishuo Cai, <b>Jisong Cai</b>, Yiming Li, Han Qiu, Run Wang, Tianwei Zhang</p>
+            <p class="pub-meta">
+              <span class="venue">ICML 2024</span>
+              <span class="pub-links"><a href="https://openreview.net/pdf?id=CEfr3h68KU">Paper</a><a href="https://github.com/AntigoneRandy/QCB-LACPDA">Code</a></span>
+            </p>
+          </div>
+        </li>
+
+        <li class="pub">
+          <a class="thumb" href="https://arxiv.org/abs/2406.09680" tabindex="-1" aria-hidden="true">
+            <img src="assets/pubs/fl.webp" width="715" height="800" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3><a href="https://arxiv.org/abs/2406.09680">Heterogeneous Federated Learning with Convolutional and Spiking Neural Networks</a></h3>
+            <p class="authors">Yingchao Yu, Yuping Yan, <b>Jisong Cai</b>, Yaochu Jin</p>
+            <p class="pub-meta">
+              <span class="venue">FL Workshop 2024</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2406.09680">Paper</a></span>
+            </p>
+          </div>
+        </li>
+      </ol>
+      <p class="footnote">* Equal contribution.</p>
+    </section>
+
+    <!-- Talks -->
+    <section class="wrap block" id="talks">
+      <header class="block-head">
+        <span class="block-num">03</span>
+        <h2>Talks and activities</h2>
+      </header>
+      <ul class="list talks">
+        <li>
+          <time>Oct 2026</time>
+          <p>
+            <a href="https://mp.weixin.qq.com/s/4rwADAHythXAZDugIXee6g">VALSE Webinar 26-31</a>
+            <span>Asynchronous World-Action Models: Design and Practice of AHA-WAM and the InternW Series</span>
+          </p>
+        </li>
+        <li>
+          <time>Sep 2026</time>
+          <p><a href="talks/xinghe-jepa-workshop/">Xinghe Workshop | JEPA with NYU</a></p>
+        </li>
+        <li>
+          <time>Jul 2026</time>
+          <p>
+            <a href="https://mp.weixin.qq.com/s/eOYoX3bQSh9d6uoTKeYvzQ">Xbotics Talk</a>
+            <span>AHA-WAM: Slow Planning and Fast Execution in an Asynchronous World-Action Model</span>
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Experience -->
+    <section class="wrap block" id="experience">
+      <header class="block-head">
+        <span class="block-num">04</span>
+        <h2>Experience</h2>
+      </header>
+      <div class="split">
+        <div>
+          <h3 class="sub">Research</h3>
+          <ul class="list cv">
+            <li>
+              <time>2025 – now</time>
+              <p><a href="https://scalelab-sjtu.github.io/">ScaleLab, SJTU</a><span>Ph.D. student with Prof. Yao Mu</span></p>
+            </li>
+            <li>
+              <time>2026</time>
+              <p><a href="https://www.horizon.auto/technology">Horizon Robotics</a><span>Research intern with Wei Sui</span></p>
+            </li>
+            <li>
+              <time>2024 – 2025</time>
+              <p><a href="https://opendrivelab.com/">OpenDriveLab</a><span>Research intern with Prof. Hongyang Li</span></p>
+            </li>
+            <li>
+              <time>2022 – 2024</time>
+              <p>TC&amp;S Lab, Wuhan University<span>Research intern with Prof. Run Wang</span></p>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub">Education</h3>
+          <ul class="list cv">
+            <li>
+              <time>2025 – now</time>
+              <p>Shanghai Jiao Tong University<span>Ph.D., School of Artificial Intelligence</span></p>
+            </li>
+            <li>
+              <time>2021 – 2025</time>
+              <p>Wuhan University<span>B.Eng., Cyber Science and Engineering. GPA 3.90 / 4.0, rank 6 of 132</span></p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honors -->
+    <section class="wrap block" id="honors">
+      <header class="block-head">
+        <span class="block-num">05</span>
+        <h2>Honors and service</h2>
+      </header>
+      <div class="split">
+        <div>
+          <h3 class="sub">Honors</h3>
+          <ul class="list plain">
+            <li class="is-top">Best Paper Award Finalist, IROS 2025<span>AgiBot World Colosseo</span></li>
+            <li class="is-top">Best Tool Paper, IROS 2026 Workshop<span>XPolicyLab</span></li>
+            <li>Outstanding Graduate, Wuhan University</li>
+            <li>National Second Prize, China Collegiate Computing Competition</li>
+            <li>Lei Jun Computer Science Scholarship</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub">Reviewing</h3>
+          <ul class="chips">
+            <li>ICLR 2027</li>
+            <li>RSS 2027</li>
+            <li>ICRA 2027</li>
+            <li>ICRA 2026</li>
+            <li>CoRL 2026</li>
+            <li>IROS 2026</li>
+            <li>IEEE RA-L</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© 2026 Jisong Cai</p>
+    <p><a href="mailto:serene.js.cai@gmail.com">serene.js.cai@gmail.com</a></p>
+  </footer>
+
+  <script src="assets/main.js" defer></script>
+</body>
 </html>
