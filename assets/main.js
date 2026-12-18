@@ -45,23 +45,27 @@
   /* Glow: one blob eases toward the pointer while the top of the page is in view. */
   const glow = document.querySelector('.glow');
   const follower = glow && glow.querySelector('.glow-c');
+  const drift = glow && glow.querySelector('span');
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (follower && canHover && !calm) {
+  if (follower && drift && canHover && !calm) {
     let x = 0;
     let y = 0;
     let tx = 0;
     let ty = 0;
     let frame = 0;
     let placed = false;
-    let limit = glow.offsetHeight - 280;
+    let limit = glow.offsetHeight - 320;
     window.addEventListener('resize', () => {
-      limit = glow.offsetHeight - 280;
+      limit = glow.offsetHeight - 320;
     });
     const step = () => {
       x += (tx - x) * 0.09;
       y += (ty - y) * 0.09;
       follower.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      const px = (x - window.innerWidth / 2) * -0.035;
+      const py = (y - 320) * -0.035;
+      drift.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
       frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.4 ? requestAnimationFrame(step) : 0;
     };
     window.addEventListener(
