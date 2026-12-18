@@ -116,14 +116,14 @@ strong {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
   border-bottom: 1px solid transparent;
-  transition: border-color 0.3s;
+  transition: background-color 0.3s, border-color 0.3s;
 }
 
 .topbar.is-stuck {
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   border-bottom-color: var(--line);
 }
 
@@ -276,6 +276,30 @@ h1 {
   font-size: 15.5px;
   font-weight: 500;
   transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.links svg {
+  flex: none;
+}
+
+.links .count {
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.25s, border-color 0.25s;
+}
+
+.links a:hover .count {
+  border-left-color: color-mix(in srgb, var(--bg) 30%, transparent);
+  color: color-mix(in srgb, var(--bg) 75%, transparent);
 }
 
 .links li:first-child a,
@@ -815,6 +839,241 @@ time {
   background: var(--line);
 }
 
+/* ------------------------------------------------------------------- depth */
+:root {
+  --card: #ffffff;
+  --shadow: 0 1px 2px rgba(21, 23, 27, 0.04), 0 14px 34px -18px rgba(21, 23, 27, 0.16);
+  --shadow-lift: 0 2px 4px rgba(21, 23, 27, 0.05), 0 26px 48px -20px rgba(21, 23, 27, 0.26);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --card: #22262d;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 34px -18px rgba(0, 0, 0, 0.7);
+    --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 26px 48px -20px rgba(0, 0, 0, 0.85);
+  }
+}
+
+body {
+  overflow-x: clip;
+}
+
+/* Soft colour wash behind the top of the page: two slow blobs and one that
+   follows the pointer. Only transforms change, so it stays on the compositor. */
+:root {
+  --glow-cool: #8cc0ee;
+  --glow-warm: #f4c592;
+}
+
+main {
+  position: relative;
+  isolation: isolate;
+}
+
+.glow {
+  position: absolute;
+  z-index: -1;
+  top: -64px;
+  left: 0;
+  right: 0;
+  height: 860px;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.glow i {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.glow-a {
+  top: 2%;
+  right: -8%;
+  width: min(760px, 70vw);
+  height: 640px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow-cool) 30%, transparent), transparent);
+  animation: drift-a 24s ease-in-out infinite alternate;
+}
+
+.glow-b {
+  top: -22%;
+  left: -12%;
+  width: min(680px, 80vw);
+  height: 600px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow-warm) 30%, transparent), transparent);
+  animation: drift-b 30s ease-in-out infinite alternate;
+}
+
+.glow-c {
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow-cool) 26%, transparent), transparent);
+  opacity: 0;
+  transition: opacity 0.8s var(--ease);
+}
+
+.glow.is-live .glow-c {
+  opacity: 1;
+}
+
+.glow.is-paused i {
+  animation-play-state: paused;
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate3d(-70px, 46px, 0) scale(1.08);
+  }
+}
+
+@keyframes drift-b {
+  to {
+    transform: translate3d(80px, 36px, 0) scale(1.1);
+  }
+}
+
+/* Portrait sits on an offset tinted plate. */
+.portrait {
+  position: relative;
+}
+
+.portrait::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--glow-cool) 42%, transparent);
+  transform: translate(14px, 14px);
+}
+
+.portrait img {
+  box-shadow: var(--shadow-lift);
+}
+
+/* Research interests as three small cards. */
+.focus ol {
+  column-gap: 16px;
+  margin-top: 16px;
+  border-top: 0;
+  counter-reset: focus;
+}
+
+.focus li {
+  padding: 18px 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  counter-increment: focus;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.focus li::before {
+  content: "0" counter(focus);
+  display: block;
+  margin-bottom: 20px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.focus li:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.block-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 26px;
+}
+
+/* Each paper is a raised card. */
+.pubs {
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.pubs > .pub {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s;
+}
+
+.pubs > .pub:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--ink) 14%, var(--line));
+  box-shadow: var(--shadow-lift);
+}
+
+.thumb {
+  border-radius: 12px;
+}
+
+.cites {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pub-links a.cites {
+  color: var(--muted);
+}
+
+.pub-links a.cites:hover {
+  color: var(--accent);
+}
+
+.cites svg {
+  flex: none;
+  margin-top: -1px;
+}
+
+/* Experience columns as cards. */
+.split:has(.tile) {
+  gap: 20px;
+  align-items: start;
+}
+
+.tile {
+  padding: 24px 28px 10px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.tile .list > li:last-child {
+  border-bottom: 0;
+}
+
+/* The two paper awards as tinted tiles. */
+.plain > li.is-top {
+  margin-top: 10px;
+  padding: 14px 18px 14px 40px;
+  border-bottom: 0;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle, var(--accent) 0 3.5px, transparent 4px) 17px 23px / 8px 8px no-repeat,
+    color-mix(in srgb, var(--glow-cool) 20%, transparent);
+}
+
+.plain > li.is-top + li:not(.is-top) {
+  margin-top: 6px;
+}
+
 /* -------------------------------------------------------------- responsive */
 @media (max-width: 860px) {
   .split {
@@ -908,5 +1167,39 @@ time {
   .js .block {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ------------------------------------------------------- depth, small screens */
+@media (max-width: 860px) {
+  .pubs > .pub {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .glow {
+    height: 640px;
+  }
+
+  .portrait::before {
+    transform: translate(8px, 8px);
+  }
+
+  .focus ol {
+    row-gap: 12px;
+  }
+
+  .focus li {
+    padding: 16px 18px 18px;
+    border: 1px solid var(--line);
+  }
+
+  .focus li::before {
+    margin-bottom: 12px;
+  }
+
+  .tile {
+    padding: 18px 18px 6px;
   }
 }

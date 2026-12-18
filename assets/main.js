@@ -42,6 +42,58 @@
     blocks.forEach((block) => spy.observe(block));
   }
 
+  /* Glow: one blob eases toward the pointer while the top of the page is in view. */
+  const glow = document.querySelector('.glow');
+  const follower = glow && glow.querySelector('.glow-c');
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (follower && canHover && !calm) {
+    let x = 0;
+    let y = 0;
+    let tx = 0;
+    let ty = 0;
+    let frame = 0;
+    let placed = false;
+    let limit = glow.offsetHeight - 280;
+    window.addEventListener('resize', () => {
+      limit = glow.offsetHeight - 280;
+    });
+    const step = () => {
+      x += (tx - x) * 0.09;
+      y += (ty - y) * 0.09;
+      follower.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.4 ? requestAnimationFrame(step) : 0;
+    };
+    window.addEventListener(
+      'pointermove',
+      (event) => {
+        const pageY = event.clientY + window.scrollY + 64;
+        if (pageY > limit + 200) {
+          glow.classList.remove('is-live');
+          return;
+        }
+        tx = event.clientX;
+        ty = Math.min(pageY, limit);
+        if (!placed) {
+          x = tx;
+          y = ty;
+          placed = true;
+        }
+        glow.classList.add('is-live');
+        if (!frame) frame = requestAnimationFrame(step);
+      },
+      { passive: true }
+    );
+    document.documentElement.addEventListener('pointerleave', () => glow.classList.remove('is-live'));
+  }
+
+  /* Rest the glow animation while it is scrolled out of view. */
+  if (glow && hasObserver) {
+    new IntersectionObserver((entries) => {
+      glow.classList.toggle('is-paused', !entries[0].isIntersecting);
+    }).observe(glow);
+  }
+
   /* Publications: selected or all. */
   const pubs = document.querySelector('.pubs');
   const filter = document.querySelector('.switch');
