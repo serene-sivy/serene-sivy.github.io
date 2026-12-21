@@ -8,7 +8,7 @@
   <meta name="author" content="Jisong Cai">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jisong Cai">
-  <meta property="og:description" content="Ph.D. student at Shanghai Jiao Tong University. Foundation models for physical intelligence.">
+  <meta property="og:description" content="Ph.D. student at Shanghai Jiao Tong University. Toward physical intelligence through experience and interaction.">
   <meta property="og:url" content="https://serene-sivy.github.io/">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://serene-sivy.github.io/">
@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20261218b">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/style.css?v=20261221a">
+  <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t})();</script>
 </head>
 <body>
 
@@ -31,6 +31,10 @@
         <a href="#experience">Experience</a>
         <a href="#honors">Honors</a>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>
+        <span class="to-dark">Dark</span><span class="to-light">Light</span>
+      </button>
     </div>
   </header>
 
@@ -42,7 +46,7 @@
       <div class="intro-main">
         <p class="eyebrow">Ph.D. student · Shanghai Jiao Tong University</p>
         <h1>Jisong Cai</h1>
-        <p class="lede">Foundation models for <em>physical intelligence</em>.</p>
+        <p class="lede">Toward <em>physical intelligence</em> through experience and interaction.</p>
         <p class="bio">
           I'm a Ph.D. student at Shanghai Jiao Tong University, advised by
           <a href="https://yaomarkmu.github.io/">Prof. Yao Mu</a> and
@@ -118,13 +122,70 @@
       <header class="block-head">
         <span class="block-num">02</span>
         <h2>Publications</h2>
-        <div class="switch" role="group" aria-label="Filter publications" hidden>
-          <button type="button" data-filter="selected" aria-pressed="true">Selected</button>
-          <button type="button" data-filter="all" aria-pressed="false">All</button>
-        </div>
       </header>
 
-      <ol class="list pubs" data-filter="selected">
+      <h3 class="sub pub-group">Selected</h3>
+      <ol class="list pubs">
+        <li class="pub">
+          <a class="thumb" href="aha-wam/" tabindex="-1" aria-hidden="true">
+            <img src="assets/pubs/aha.webp" width="800" height="485" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3><a href="https://arxiv.org/abs/2606.09811">AHA-WAM: Asynchronous Horizon-Adaptive World-Action Modeling with Observation-Guided Context Routing</a></h3>
+            <p class="authors"><b>Jisong Cai</b>*, Long Ling*, Shiwei Chu, Zhongshan Liu, Jiayue Kang, Zhixuan Liang, Wenjie Xu, Yinan Mao, Weinan Zhang, Xiaokang Yang, Ru Ying, Ran Zheng, Yao Mu</p>
+            <p class="pub-meta">
+              <span class="venue">ICLR 2027</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2606.09811">Paper</a><a href="https://github.com/serene-sivy/AHA-WAM">Code</a><a href="aha-wam/">Project</a><a class="cites" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=12200802856302053794,369799730693112802" title="Citations on Google Scholar" aria-label="88 citations on Google Scholar"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>88</a></span>
+            </p>
+          </div>
+        </li>
+
+        <li class="pub">
+          <a class="thumb" href="https://internrobotics.github.io/internw0/" tabindex="-1" aria-hidden="true">
+            <img src="assets/pubs/internw0.webp" width="800" height="475" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3><a href="https://arxiv.org/abs/2609.27656">InternW0: A Foundational Physical World Model for Efficient Real-World Interactions</a></h3>
+            <p class="authors"><b>Jisong Cai</b>, Yao Mu, Ganlin Yang, Zhe Cao, Zhangzheng Tu, Xing Gao, Kailin Li, Xinyu Zhan, Lixin Yang, <i>et al.</i></p>
+            <p class="pub-meta">
+              <span class="venue">Tech report 2026</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2609.27656">Paper</a><a href="https://internrobotics.github.io/internw0/">Project</a><a class="cites" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=5059924573738600893,10233439734137882211" title="Citations on Google Scholar" aria-label="15 citations on Google Scholar"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>15</a></span>
+            </p>
+          </div>
+        </li>
+
+        <li class="pub">
+          <a class="thumb" href="https://arxiv.org/abs/2505.06111" tabindex="-1" aria-hidden="true">
+            <img src="assets/pubs/univla.webp" width="800" height="238" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3><a href="https://arxiv.org/abs/2505.06111">UniVLA: Learning to Act Anywhere with Task-Centric Latent Actions</a></h3>
+            <p class="authors">Qingwen Bu*, Yanting Yang*, <b>Jisong Cai</b>*, Shenyuan Gao, Guanghui Ren, Maoqing Yao, Ping Luo, Hongyang Li</p>
+            <p class="pub-meta">
+              <span class="venue">RSS 2025</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2505.06111">Paper</a><a href="https://github.com/OpenDriveLab/UniVLA">Code</a><a class="cites" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=9987706207815783438,6703698753591622640,18094192164028141723" title="Citations on Google Scholar" aria-label="673 citations on Google Scholar"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>673</a></span>
+            </p>
+          </div>
+        </li>
+
+        <li class="pub">
+          <a class="thumb" href="https://agibot-world.com/" tabindex="-1" aria-hidden="true">
+            <img src="assets/pubs/agibot.webp" width="800" height="345" alt="" loading="lazy">
+          </a>
+          <div class="pub-body">
+            <h3><a href="https://arxiv.org/abs/2503.06669">AgiBot World Colosseo: A Large-Scale Manipulation Platform for Scalable and Intelligent Embodied Systems</a></h3>
+            <p class="authors">AgiBot-World-Contributors, Qingwen Bu, <b>Jisong Cai</b>, Li Chen, Xiuqi Cui, Yan Ding, <i>et al.</i></p>
+            <p class="pub-meta">
+              <span class="venue">IROS 2025</span>
+              <span class="award">Best Paper Award Finalist</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2503.06669">Paper</a><a href="https://github.com/OpenDriveLab/AgiBot-World">Code</a><a href="https://agibot-world.com/">Project</a><a class="cites" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=14992700808641914179,1674143675712355349,7836003861597158981,7976377021650136604,15074334490323073741" title="Citations on Google Scholar" aria-label="507 citations on Google Scholar"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>507</a></span>
+            </p>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="sub pub-group">More</h3>
+      <ol class="list pubs is-compact">
         <li class="pub">
           <a class="thumb" href="https://arxiv.org/abs/2612.14443" tabindex="-1" aria-hidden="true">
             <img src="assets/pubs/dsal.webp" width="800" height="336" alt="" loading="lazy">
@@ -149,20 +210,6 @@
             <p class="pub-meta">
               <span class="venue">Tech report 2026</span>
               <span class="pub-links"><a href="https://arxiv.org/abs/2612.09630">Paper</a></span>
-            </p>
-          </div>
-        </li>
-
-        <li class="pub is-selected" style="--rank: 2">
-          <a class="thumb" href="https://internrobotics.github.io/internw0/" tabindex="-1" aria-hidden="true">
-            <img src="assets/pubs/internw0.webp" width="800" height="475" alt="" loading="lazy">
-          </a>
-          <div class="pub-body">
-            <h3><a href="https://arxiv.org/abs/2609.27656">InternW0: A Foundational Physical World Model for Efficient Real-World Interactions</a></h3>
-            <p class="authors"><b>Jisong Cai</b>, Yao Mu, Ganlin Yang, Zhe Cao, Zhangzheng Tu, Xing Gao, Kailin Li, Xinyu Zhan, Lixin Yang, <i>et al.</i></p>
-            <p class="pub-meta">
-              <span class="venue">Tech report 2026</span>
-              <span class="pub-links"><a href="https://arxiv.org/abs/2609.27656">Paper</a><a href="https://internrobotics.github.io/internw0/">Project</a><a class="cites" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=5059924573738600893,10233439734137882211" title="Citations on Google Scholar" aria-label="15 citations on Google Scholar"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>15</a></span>
             </p>
           </div>
         </li>
@@ -206,49 +253,6 @@
             <p class="pub-meta">
               <span class="venue">arXiv 2026</span>
               <span class="pub-links"><a href="https://arxiv.org/abs/2607.26657">Paper</a></span>
-            </p>
-          </div>
-        </li>
-
-        <li class="pub is-selected" style="--rank: 1">
-          <a class="thumb" href="aha-wam/" tabindex="-1" aria-hidden="true">
-            <img src="assets/pubs/aha.webp" width="800" height="485" alt="" loading="lazy">
-          </a>
-          <div class="pub-body">
-            <h3><a href="https://arxiv.org/abs/2606.09811">AHA-WAM: Asynchronous Horizon-Adaptive World-Action Modeling with Observation-Guided Context Routing</a></h3>
-            <p class="authors"><b>Jisong Cai</b>*, Long Ling*, Shiwei Chu, Zhongshan Liu, Jiayue Kang, Zhixuan Liang, Wenjie Xu, Yinan Mao, Weinan Zhang, Xiaokang Yang, Ru Ying, Ran Zheng, Yao Mu</p>
-            <p class="pub-meta">
-              <span class="venue">ICLR 2027</span>
-              <span class="pub-links"><a href="https://arxiv.org/abs/2606.09811">Paper</a><a href="https://github.com/serene-sivy/AHA-WAM">Code</a><a href="aha-wam/">Project</a><a class="cites" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=12200802856302053794,369799730693112802" title="Citations on Google Scholar" aria-label="88 citations on Google Scholar"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>88</a></span>
-            </p>
-          </div>
-        </li>
-
-        <li class="pub is-selected" style="--rank: 3">
-          <a class="thumb" href="https://arxiv.org/abs/2505.06111" tabindex="-1" aria-hidden="true">
-            <img src="assets/pubs/univla.webp" width="800" height="238" alt="" loading="lazy">
-          </a>
-          <div class="pub-body">
-            <h3><a href="https://arxiv.org/abs/2505.06111">UniVLA: Learning to Act Anywhere with Task-Centric Latent Actions</a></h3>
-            <p class="authors">Qingwen Bu*, Yanting Yang*, <b>Jisong Cai</b>*, Shenyuan Gao, Guanghui Ren, Maoqing Yao, Ping Luo, Hongyang Li</p>
-            <p class="pub-meta">
-              <span class="venue">RSS 2025</span>
-              <span class="pub-links"><a href="https://arxiv.org/abs/2505.06111">Paper</a><a href="https://github.com/OpenDriveLab/UniVLA">Code</a><a class="cites" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=9987706207815783438,6703698753591622640,18094192164028141723" title="Citations on Google Scholar" aria-label="673 citations on Google Scholar"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>673</a></span>
-            </p>
-          </div>
-        </li>
-
-        <li class="pub is-selected" style="--rank: 4">
-          <a class="thumb" href="https://agibot-world.com/" tabindex="-1" aria-hidden="true">
-            <img src="assets/pubs/agibot.webp" width="800" height="345" alt="" loading="lazy">
-          </a>
-          <div class="pub-body">
-            <h3><a href="https://arxiv.org/abs/2503.06669">AgiBot World Colosseo: A Large-Scale Manipulation Platform for Scalable and Intelligent Embodied Systems</a></h3>
-            <p class="authors">AgiBot-World-Contributors, Qingwen Bu, <b>Jisong Cai</b>, Li Chen, Xiuqi Cui, Yan Ding, <i>et al.</i></p>
-            <p class="pub-meta">
-              <span class="venue">IROS 2025</span>
-              <span class="award">Best Paper Award Finalist</span>
-              <span class="pub-links"><a href="https://arxiv.org/abs/2503.06669">Paper</a><a href="https://github.com/OpenDriveLab/AgiBot-World">Code</a><a href="https://agibot-world.com/">Project</a><a class="cites" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=14992700808641914179,1674143675712355349,7836003861597158981,7976377021650136604,15074334490323073741" title="Citations on Google Scholar" aria-label="507 citations on Google Scholar"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>507</a></span>
             </p>
           </div>
         </li>
@@ -381,14 +385,17 @@
           <h3 class="sub">Honors</h3>
           <ul class="list plain">
             <li class="is-top">Best Paper Award Finalist, IROS 2025<span>AgiBot World Colosseo</span></li>
-            <li class="is-top">Best Tool Paper, IROS 2026 Workshop<span>XPolicyLab</span></li>
+            <li class="is-top">Best Tool Paper, IROS 2026 Workshop on Scalable Robot Learning Infrastructure<span>XPolicyLab</span></li>
             <li>Outstanding Graduate, Wuhan University</li>
-            <li>National Second Prize, China Collegiate Computing Competition</li>
-            <li>Lei Jun Computer Science Scholarship</li>
+            <li>National Second Prize, China Collegiate Computing Competition (team captain)</li>
+            <li>National Undergraduate Training Program for Innovation and Entrepreneurship</li>
+            <li>Lei Jun Computer Science Scholarship, Wuhan University</li>
+            <li>First-Class Scholarship, Wuhan University</li>
+            <li>Advanced Individual in Scientific Research, Wuhan University</li>
           </ul>
         </div>
         <div>
-          <h3 class="sub">Reviewing</h3>
+          <h3 class="sub">Reviewer</h3>
           <ul class="chips">
             <li>ICLR 2027</li>
             <li>RSS 2027</li>
@@ -408,6 +415,6 @@
     <p><a href="mailto:serene.js.cai@gmail.com">serene.js.cai@gmail.com</a></p>
   </footer>
 
-  <script src="assets/main.js?v=20261218b" defer></script>
+  <script src="assets/main.js?v=20261221a" defer></script>
 </body>
 </html>

@@ -98,17 +98,22 @@
     }).observe(glow);
   }
 
-  /* Publications: selected or all. */
-  const pubs = document.querySelector('.pubs');
-  const filter = document.querySelector('.switch');
-  if (pubs && filter) {
-    filter.hidden = false;
-    const buttons = [...filter.querySelectorAll('button')];
-    buttons.forEach((button) => {
-      button.addEventListener('click', () => {
-        pubs.dataset.filter = button.dataset.filter;
-        buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
-      });
+  /* Light and dark mode. The initial theme is set inline in the page head. */
+  const root = document.documentElement;
+  const toggle = document.querySelector('.theme-toggle');
+  if (toggle) {
+    let fade = 0;
+    toggle.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.classList.add('theme-fade');
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch (error) {
+        /* Storage can be unavailable in private windows; the choice then lasts for this page only. */
+      }
+      clearTimeout(fade);
+      fade = setTimeout(() => root.classList.remove('theme-fade'), 400);
     });
   }
 })();
