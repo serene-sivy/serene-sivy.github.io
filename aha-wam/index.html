@@ -152,8 +152,8 @@
             the executor robust to planner-executor phase shifts, and Observation-Guided Video-Context
             Routing adapts cached planner context to the latest visual observation without rerunning the
             video DiT. Across RoboTwin 2.0 and real robots, AHA-WAM reaches 92.80% average RoboTwin
-            success, 78.33% original-setting real-world success, and 24.17Hz closed-loop control; the
-            distilled AHA-WAM-Flash variant further reaches 56.95Hz.
+            success, 78.33% original-setting real-world success, and 24.17Hz closed-loop control
+            with the planner on a second GPU; the distilled AHA-WAM-Flash variant further reaches 56.95Hz.
           </p>
         </div>
       </div>
@@ -174,7 +174,7 @@
 
       <div class="aha-video-frame aha-overview-video">
         <video controls preload="metadata" playsinline>
-          <source src="https://pub-9ec8114097194818be0f0d692726b5b3.r2.dev/paper-introduction.mp4" type="video/mp4">
+          <source src="https://pub-9ec8114097194818be0f0d692726b5b3.r2.dev/paper-introduction-v2.mp4" type="video/mp4">
         </video>
       </div>
 
@@ -196,7 +196,7 @@
         <div class="aha-metric is-frequency">
           <span>AHA-WAM-Flash</span>
           <strong>56.95Hz</strong>
-          <p>ODE-distilled closed-loop frequency with a 10.82x speedup over Fast-WAM.</p>
+          <p>ODE-distilled closed-loop frequency with the planner on a second GPU. The 10-step AHA-WAM runs at 24.17Hz, 2.15x faster than Fast-WAM.</p>
         </div>
       </div>
     </div>
@@ -447,7 +447,7 @@
         bars: [
           ["π0", 62.16],
           ["π0.5", 79.75],
-          ["ABot-M0", 80.80],
+          ["ABot-M0", 85.57],
           ["Motus from Wan2.2", 77.28],
           ["Motus", 87.84],
           ["Fast-WAM", 91.83],
@@ -464,16 +464,17 @@
         max: 93,
         suffix: "%",
         stats: [
-          ["Naive Async", "87.59%"],
-          ["+ K/V Memory", "89.99%"],
-          ["+ OVCR", "91.44%"],
+          ["Naive Async", "88.60%"],
+          ["+ K/V Memory", "91.01%"],
+          ["+ OVCR", "91.47%"],
           ["Full AHA-WAM", "92.80%"]
         ],
         bars: [
           ["Fast-WAM", 91.83],
-          ["Naive-Async", 87.59],
-          ["+ K/V Memory", 89.99],
-          ["+ OVCR", 91.44],
+          ["Naive-Async", 88.60],
+          ["+ K/V Memory", 91.01],
+          ["+ OVCR", 91.47],
+          ["+ K/V Memory + OVCR", 92.25],
           ["AHA-WAM", 92.80, { highlight: true, badge: "♛" }]
         ]
       },
@@ -499,13 +500,13 @@
           ["Motus", 16.70],
           ["Fast-WAM", 46.70],
           ["AHA-WAM", 53.33, { highlight: true }],
-          ["π0.5", 55.00, { badge: "♛" }]
+          ["π0.5", 56.67, { badge: "♛" }]
         ]
       },
       latency: {
         kicker: "Table 3",
         title: "Frequency",
-        desc: "AHA-WAM removes the video DiT from the per-update critical path. TensorRT/CUDA-graph acceleration yields the 10-step path, and ODE distillation produces AHA-WAM-Flash.",
+        desc: "Measured on RTX 5090D GPUs. With the same optimization stack, AHA-WAM is 1.31x faster than Fast-WAM on one GPU and 2.15x faster with the planner on a second GPU. ODE distillation produces AHA-WAM-Flash.",
         min: 0,
         max: 60,
         suffix: "Hz",
@@ -513,13 +514,14 @@
           ["AHA-WAM Latency", "41.37ms"],
           ["AHA-WAM Frequency", "24.17Hz"],
           ["AHA-WAM-Flash", "56.95Hz"],
-          ["Speedup vs Fast-WAM", "10.82x"]
+          ["Speedup vs Fast-WAM", "2.15x"]
         ],
         bars: [
           ["Motus", 0.54],
-          ["Fast-WAM", 5.26],
-          ["AHA-WAM", 24.17, { highlight: true }],
-          ["AHA-WAM-Flash", 56.95, { highlight: true, badge: "⚡" }]
+          ["Fast-WAM", 11.22],
+          ["AHA-WAM (1 GPU, k=2)", 14.74, { highlight: true }],
+          ["AHA-WAM (2 GPUs)", 24.17, { highlight: true }],
+          ["AHA-WAM-Flash (2 GPUs)", 56.95, { highlight: true, badge: "⚡" }]
         ]
       }
     };
